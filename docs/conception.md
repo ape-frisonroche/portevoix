@@ -65,7 +65,7 @@ Disponibilité conseil →, parent →, disponible (bool)
 | Base de données | **SQLite** | Volume faible (quelques centaines de parents) ; sauvegarde = copie d'un fichier ; hébergement simplifié. |
 | Authentification parents | **Lien magique** via `django.core.signing` (natif) | Pas de mot de passe, email vérifié, aucune dépendance. |
 | Authentification admin | Admin Django + **2FA par code email** (`django-otp`, `otp_email`) | Mot de passe puis code à 6 chiffres envoyé à l'adresse du compte : rien à installer pour les membres du bureau. Moins robuste qu'une application d'authentification (la sécurité dépend de la boîte email), choisi pour la simplicité. |
-| Emails | **SMTP Gmail** du compte de l'APE (mot de passe d'application) | L'adresse d'expédition est en `@gmail.com` : seul Gmail peut l'envoyer sans tomber en spam (DMARC). Gratuit, ~500 emails/jour. |
+| Emails | **SMTP d'Alwaysdata**, depuis une adresse dédiée créée chez l'hébergeur ; les réponses des parents vont à la boîte Gmail de l'APE (`REPLY_TO`) | Pas de compte tiers pour l'envoi. L'adresse `@gmail.com` ne peut pas servir d'expéditeur hors de Gmail sans risque de spam (DMARC). Limites d'envoi à vérifier auprès d'Alwaysdata. |
 | Style des pages | **Pico CSS** (version *classless*), copié dans le projet | Rendu soigné sans classes à écrire ; thème clair/sombre (réglage de l'appareil, ou bouton mémorisé dans le navigateur). Servi localement : aucune requête vers un CDN, donc pas d'adresse IP des parents transmise à un tiers. |
 | Tâches planifiées | Commandes `manage.py` lancées par cron | Relance rentrée, alertes conseils, sauvegarde, purge. |
 | Kit du parent délégué | PDF statique, lien dans l'email de nomination | Pas de gestion documentaire. |
@@ -83,7 +83,7 @@ Annexes :
 
 - **Domaine** : sous-domaine gratuit de l'hébergeur, ou sous-domaine du site de l'APE (~10 €/an pour un domaine propre).
 - **Sauvegardes** : copie quotidienne du fichier SQLite par cron, conservée chez l'hébergeur.
-- **Évolution** : avec un nom de domaine propre à l'APE, passer à une adresse d'expédition authentifiée (SPF/DKIM) via Brevo ou l'envoi SMTP d'Alwaysdata ; seules les variables `EMAIL_*` changent.
+- **Évolution** : avec un nom de domaine propre à l'APE, passer à une adresse d'expédition authentifiée (SPF/DKIM) via Alwaysdata ou Brevo ; seules les variables `EMAIL_*` changent.
 
 Alternatives écartées :
 
