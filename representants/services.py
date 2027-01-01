@@ -64,7 +64,7 @@ def notifier(candidature):
     classe = candidature.classe
     if candidature.statut == Candidature.RETENU:
         collegues = [
-            c.parent for c in classe.candidatures.filter(statut=Candidature.RETENU, parent__partage_coordonnees=True)
+            c.parent for c in classe.candidatures.filter(statut=Candidature.RETENU)
             .exclude(pk=candidature.pk).select_related("parent")
         ]
         envoyer(candidature.parent, f"Vous êtes parent délégué de la {classe}", "retenu",

@@ -46,8 +46,7 @@
 </form>
 
 <section class="rgpd">
-  <p>Email : {{ parent.email }} · Téléphone : {{ parent.telephone|default:"—" }} ·
-  Partage des coordonnées : {{ parent.partage_coordonnees|yesno:"oui,non" }}</p>
+  <p>Email : {{ parent.email }} · Téléphone : {{ parent.telephone|default:"—" }}</p>
   <form method="post" action="{% url 'supprimer' jeton %}"
         onsubmit="return confirm('Supprimer définitivement vos candidatures et vos données ?')">
     {% csrf_token %}

@@ -24,7 +24,7 @@ def candidature(request):
             email=d["email"],
             defaults=dict(
                 prenom=d["prenom"], nom=d["nom"], telephone=d["telephone"],
-                consentement_le=timezone.now(), partage_coordonnees=d["partage_coordonnees"],
+                consentement_le=timezone.now(),
             ),
         )
         # Un parent existant n'est pas modifié par ce formulaire public (n'importe qui

@@ -62,6 +62,9 @@ class AttributionTest(TestCase):
         self.assertFalse(Candidature.objects.filter(pk=c[0].pk).exists())
         self.assertEqual(statuts(*c[1:]), ["retenu"] * 4)
         self.assertIn("parent délégué de la 4D", mail.outbox[-1].subject)
+        # l'email contient les coordonnées des autres parents délégués
+        for i in (1, 2, 3):
+            self.assertIn(f"p{i}@x.fr", mail.outbox[-1].body)
 
 
 class NiveauTest(TestCase):

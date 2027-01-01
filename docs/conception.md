@@ -27,7 +27,7 @@ Automatiser la désignation des parents délégués (collège et lycée) pour su
 | Lien perdu | Parent | Page « Lien perdu ? » (`/lien-perdu/`) : le parent saisit son email et reçoit à nouveau son lien. Même réponse que l'email soit connu ou non (ne révèle pas qui est inscrit). |
 | Rentrée | Automatique | Email avec le lien : « indiquez la classe de votre enfant ». La classe est fournie par le parent, pas par l'établissement (évite un transfert de données). |
 | Attribution | Automatique | Dès qu'un enfant a une classe : moins de 4 retenus → *retenu*, sinon → *attente* (adhérents d'abord, puis par date). |
-| Notification | Automatique | Email « vous êtes parent délégué de la 4D » + coordonnées des autres parents délégués de la classe (si consentement) + lien vers le kit. Email aux candidats en attente. |
+| Notification | Automatique | Email « vous êtes parent délégué de la 4D » + coordonnées des autres parents délégués de la classe + lien vers le kit. Email aux candidats en attente. |
 | Retrait | Parent (via lien) ou administrateur | Parent : bouton « Retirer » par enfant dans son espace → la candidature est **supprimée** (pas de trace conservée, le parent peut se représenter) → promotion automatique du 1er de la liste d'attente, notifié par email. Administrateur : statut *retiré* dans l'admin (sans email ni promotion automatique). |
 | Conseil de classe (V3) | Admin saisit les dates | Alerte J-14 aux parents délégués → chacun indique sa disponibilité via son lien → l'admin voit qui siège. |
 | Fin d'année | Commande planifiée | Purge des données de l'année scolaire écoulée. |
@@ -39,7 +39,7 @@ Le bureau de l'APE n'intervient que pour : importer le CSV des adhérents (depui
 ```
 Adherent      email (unique) — import CSV depuis l'admin (ajout ou remplacement) ou make adherents (remplacement)
 Parent        email (unique), nom, prénom, téléphone (optionnel),
-              consentement_le, partage_coordonnees (bool)
+              consentement_le
 Niveau        code (clé, ex. "4", "2PRO"), libellé, ordre — géré dans l'admin
 Classe        nom ("4D", unique), niveau → (code le plus long qui débute le nom)
 Candidature   parent →, prénom_enfant, nom_enfant, niveau →, classe → (vide avant la rentrée),
@@ -99,16 +99,16 @@ Tarifs et limites des offres gratuites à vérifier avant engagement.
 
 ## 7. RGPD
 
-- **Responsable de traitement** : l'APE (représentée par sa présidence). Traitement inscrit au **registre des traitements**.
-- **Base légale** : consentement, par cases à cocher non pré-cochées :
+- **Responsable de traitement** : l'APE. Traitement inscrit au **registre des traitements**.
+- **Base légale** : consentement, par une case à cocher obligatoire, non pré-cochée, couvrant :
   1. candidature et traitement des données ;
-  2. (distinct) transmission des coordonnées aux autres parents de la classe (tout parent peut demander qui sont les parents délégués de la classe de son enfant) et au chef d'établissement.
+  2. transmission des coordonnées aux autres parents de la classe (tout parent peut demander qui sont les parents délégués de la classe de son enfant) et au chef d'établissement.
 - **Minimisation** : parent (nom, prénom, email, téléphone optionnel) ; enfant (prénom, nom, niveau, classe).
 - **Information (art. 13)** sur le formulaire : finalité, destinataires (bureau APE, chef d'établissement), durée de conservation, droits (accès, rectification, effacement, retrait du consentement), contact.
 - **Conservation** : jusqu'à la fin de l'année scolaire, puis purge automatique. Candidats non retenus supprimables plus tôt.
 - **Sous-traitants** : Alwaysdata (hébergement, France) et Google (boîte Gmail de l'APE, déjà utilisée) ; DPA (art. 28) acceptés auprès de chacun.
 - **Accès** : admin réservé à 2–3 membres du bureau, avec 2FA (code par email). Export Excel des candidatures possible depuis l'admin (filtré par classe, niveau ou statut), pour usage interne : pas d'envoi de ces fichiers par email.
-- **Emails groupés** : destinataires en Cci, sauf entre parents délégués d'une même classe ayant consenti.
+- **Emails groupés** : destinataires en Cci, sauf entre parents délégués d'une même classe.
 - **Droits des personnes** : le parent peut consulter, modifier ou retirer sa candidature via son lien magique.
 
 ## 8. Feuille de route

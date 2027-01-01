@@ -39,10 +39,6 @@ class Parent(models.Model):
     nom = models.CharField(max_length=100)
     telephone = models.CharField("téléphone", max_length=20, blank=True)
     consentement_le = models.DateTimeField("consentement au traitement le")
-    partage_coordonnees = models.BooleanField(
-        "accepte le partage de ses coordonnées", default=False,
-        help_text="avec les autres parents de la classe et l'établissement",
-    )
 
     def __str__(self):
         return f"{self.prenom} {self.nom} <{self.email}>"

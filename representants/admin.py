@@ -22,7 +22,7 @@ class CandidatureInline(admin.TabularInline):
 
 @admin.register(Parent)
 class ParentAdmin(admin.ModelAdmin):
-    list_display = ["nom", "prenom", "email", "telephone", "adherent", "partage_coordonnees"]
+    list_display = ["nom", "prenom", "email", "telephone", "adherent"]
     search_fields = ["nom", "prenom", "email"]
     inlines = [CandidatureInline]
     change_list_template = "admin/representants/parent/change_list.html"
@@ -98,14 +98,13 @@ class CandidatureAdmin(admin.ModelAdmin):
         feuille = classeur.active
         feuille.title = "Candidatures"
         feuille.append(["Niveau", "Classe", "Statut", "Prénom enfant", "Nom enfant", "Nom", "Prénom", "Email", "Téléphone",
-                        "Adhérent", "Partage coordonnées", "Candidature le"])
+                        "Adhérent", "Candidature le"])
         for c in candidatures:
             p = c.parent
             feuille.append([str(c.niveau), str(c.classe or ""), c.get_statut_display(), c.prenom_enfant, c.nom_enfant,
                             p.nom, p.prenom, p.email, p.telephone, "oui" if c.adherent else "non",
-                            "oui" if p.partage_coordonnees else "non",
                             timezone.localtime(c.cree_le).replace(tzinfo=None)])
-        for colonne, largeur in zip("ABCDEFGHIJKL", [10, 8, 22, 15, 18, 18, 15, 30, 15, 9, 10, 18]):
+        for colonne, largeur in zip("ABCDEFGHIJK", [10, 8, 22, 15, 18, 18, 15, 30, 15, 9, 18]):
             feuille.column_dimensions[colonne].width = largeur
         feuille.freeze_panes = "A2"
         feuille.auto_filter.ref = feuille.dimensions
