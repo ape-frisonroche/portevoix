@@ -77,7 +77,7 @@ Il change son mot de passe via le lien en haut de l'admin.
 - **Export Excel des candidatures** : admin → *Candidatures*, filtrer (statut, niveau, classe) ou rechercher, puis **Exporter (Excel)** : le fichier contient exactement les candidatures affichées. Il contient des données personnelles : ne pas l'envoyer par email ni le conserver au-delà de l'usage.
 - **Départ du bureau** (à faire à chaque changement de bureau) : *Utilisateurs* → décocher **Actif**. Effet immédiat.
 - **Code non reçu** : vérifier les indésirables, attendre une minute puis **Renvoyer un code** ; sinon un super-utilisateur vérifie l'adresse email du compte dans *Utilisateurs*.
-- **Envoi d'emails en panne** : plus personne ne peut se connecter à l'admin (ni recevoir de lien). En SSH, tester avec `.venv/bin/python manage.py sendtestemail mon@adresse.fr`, puis corriger les variables `EMAIL_*` du `.env` (ex. mot de passe d'application Gmail révoqué).
+- **Envoi d'emails en panne** : plus personne ne peut se connecter à l'admin (ni recevoir de lien). En SSH, tester avec `.venv/bin/python manage.py sendtestemail mon@adresse.fr`, puis corriger les variables `EMAIL_*` du `.env` (ex. mot de passe de l'adresse d'envoi modifié).
 - **Parent ayant perdu son lien** : l'orienter vers la page « Lien perdu ? » (`/lien-perdu/`, accessible depuis le formulaire), qui lui renvoie son lien par email.
 - **Sauvegarde / restauration** (SSH, dans `~/portevoix`) : `make backup` copie la base dans `backups/` ; `make restore F=backups/db-3.sqlite3` la remplace par une sauvegarde, après confirmation et après avoir sauvegardé la base actuelle (`backups/avant-restore-…`). Lancer ensuite `make migrate` si la sauvegarde date d'une version antérieure du code.
 - **Modifications manuelles** : changer un statut ou supprimer une candidature dans l'admin n'envoie pas d'email et ne promeut pas la liste d'attente. Pour un retrait, préférer que le parent utilise son espace personnel : bouton « Retirer » pour un enfant, ou suppression de toutes ses données ; la place libérée va alors au 1er de la liste d'attente, prévenu par email.
@@ -135,14 +135,33 @@ cp .env.example .env && chmod 600 .env   # puis remplir .env
 | `SITE_URL` | `https://portevoix.alwaysdata.net` |
 | `DB_PATH` | `/home/<compte>/portevoix/db.sqlite3` |
 | `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL` | voir [Emails](#emails) |
+| `REPLY_TO` | facultatif : adresse qui reçoit les réponses des parents, si différente de l'expéditeur (ex. `ape.exemple@gmail.com`) |
 | `KIT_URL` | lien vers le PDF du kit du parent délégué |
 | `CONTACT_RGPD` | email de contact affiché sur le formulaire |
 
 ## Emails
 
-En dev (sans `EMAIL_HOST`), les emails s'affichent dans le terminal (codes de connexion à l'admin compris). En production, deux options : il suffit de changer les variables `EMAIL_*`. Les codes de connexion à l'admin passent par le même envoi que les emails aux parents.
+En dev (sans `EMAIL_HOST`), les emails s'affichent dans le terminal (codes de connexion à l'admin compris). En production, trois options : il suffit de changer les variables `EMAIL_*`. Les codes de connexion à l'admin passent par le même envoi que les emails aux parents.
 
-### Gmail (choix actuel)
+### Alwaysdata (choix actuel)
+
+Le service d'emails de l'hébergeur : pas de compte tiers.
+
+1. *Emails → Adresses* : créer une adresse dédiée, avec un mot de passe propre.
+2. Relever le serveur SMTP indiqué sur cette même page.
+3. Renseigner `REPLY_TO` avec l'adresse de l'APE, pour que les réponses des parents arrivent dans sa boîte habituelle.
+
+| Variable | Valeur |
+|---|---|
+| `EMAIL_HOST`, `EMAIL_PORT` | serveur SMTP indiqué par Alwaysdata, `587` |
+| `EMAIL_HOST_USER` | adresse créée à l'étape 1 |
+| `EMAIL_HOST_PASSWORD` | mot de passe de cette adresse |
+| `DEFAULT_FROM_EMAIL` | `Porte-Voix <adresse créée à l'étape 1>` (la même adresse, pas une adresse `@gmail.com`) |
+| `REPLY_TO` | `ape.exemple@gmail.com` |
+
+Vérifier les limites d'envoi de l'offre auprès d'Alwaysdata avant une relance à tous les parents.
+
+### Gmail
 
 Pour une adresse d'expédition en `@gmail.com` : seul Gmail peut l'envoyer sans tomber en spam.
 
@@ -205,6 +224,14 @@ cd ~/portevoix && make update
 ```
 
 `make update` sauvegarde la base, récupère le code (`git pull`), lance `make deploy` (dépendances, migrations, fichiers statiques) puis vide le cache de `uv`. **Redémarrer ensuite le site** (*Web → Sites → Redémarrer*) pour charger le nouveau code. En cas de problème : `make restore F=backups/db-….sqlite3` avec la sauvegarde faite au début de la mise à jour.
+
+### Logs
+
+```bash
+tail -f ~/admin/logs/uwsgi/<id du site>.log
+```
+
+L'identifiant du site est affiché dans *Web → Sites*. Ce fichier contient les erreurs de démarrage ainsi que les erreurs et avertissements de l'application (`LOGGING` dans `settings.py`). Si le site ne démarre pas du tout, voir aussi `~/admin/logs/sites/`.
 
 ### Offre gratuite
 

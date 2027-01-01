@@ -5,7 +5,7 @@ import io
 
 from django.conf import settings
 from django.core import signing
-from django.core.mail import send_mail
+from django.core.mail import EmailMessage
 from django.db import transaction
 from django.db.models import Exists, OuterRef
 from django.template.loader import render_to_string
@@ -29,7 +29,10 @@ def parent_id_depuis_jeton(jeton):
 def envoyer(parent, sujet, gabarit, **contexte):
     contexte.update(parent=parent, lien=lien_espace(parent), kit_url=settings.KIT_URL)
     corps = render_to_string(f"representants/emails/{gabarit}.txt", contexte)
-    send_mail(f"[Porte-Voix] {sujet}", corps, None, [parent.email])
+    EmailMessage(
+        f"[Porte-Voix] {sujet}", corps, to=[parent.email],
+        reply_to=[settings.REPLY_TO] if settings.REPLY_TO else None,
+    ).send()
 
 
 @transaction.atomic

@@ -3,7 +3,7 @@ from io import StringIO
 
 from django.core import mail
 from django.core.management import CommandError, call_command
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
@@ -110,6 +110,13 @@ class ParcoursTest(TestCase):
         inconnu = self.client.post(reverse("lien_perdu"), {"email": "z@x.fr"})
         self.assertEqual(len(mail.outbox), 1)  # rien envoyé, même page affichée
         self.assertEqual(connu.content.replace(b"A@X.fr", b""), inconnu.content.replace(b"z@x.fr", b""))
+
+    def test_adresse_de_reponse(self):
+        parent = Parent.objects.create(email="a@x.fr", prenom="A", nom="B", consentement_le=timezone.now())
+        for adresse, attendu in (("ape@x.fr", "ape@x.fr"), ("", None)):
+            with override_settings(REPLY_TO=adresse):
+                services.envoyer(parent, "Test", "lien")
+            self.assertEqual(mail.outbox[-1].message()["Reply-To"], attendu)
 
     def test_accueil_mene_au_formulaire(self):
         r = self.client.get(reverse("accueil"))
