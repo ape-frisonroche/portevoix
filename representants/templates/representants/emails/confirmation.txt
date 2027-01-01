@@ -1,6 +1,7 @@
 Bonjour {{ parent.prenom }},
 
-Votre candidature comme parent délégué est enregistrée.
+Votre candidature comme parent délégué{% if annee %}
+pour l'année scolaire {{ annee }}{% endif %} est enregistrée.
 
 Votre lien personnel (à conserver) :
 {{ lien }}

@@ -4,7 +4,10 @@
 {% block contenu %}
 <div class="entete-accueil">
   <img src="{% static 'representants/logo.svg' %}" alt="Logo du Collectif APE Frison-Roche" width="160" height="160">
-  <h1>Devenir parent délégué</h1>
+  <div>
+    <h1>Devenir parent délégué</h1>
+    {% if annee %}<p>pour l'année scolaire {{ annee }}</p>{% endif %}
+  </div>
 </div>
 <div class="grille">
 <section>

@@ -86,7 +86,7 @@ Il change son mot de passe via le lien en haut de l'admin.
 
 | Quand | Commande |
 |---|---|
-| Juin (ouverture) | vérifier les niveaux proposés (admin → *Niveaux*), puis partager l'URL du site (page d'accueil) |
+| Juin (ouverture) | mettre à jour `ANNEE_SCOLAIRE` dans `.env` et redémarrer le site, vérifier les niveaux proposés (admin → *Niveaux*), puis partager l'URL du site (page d'accueil) |
 | Après chaque campagne d'adhésion | importer les adhérents (voir [Import des adhérents](#import-des-adhérents-csv)) |
 | Rentrée, classes connues | `make classes C="6A 6B 5A ... 2NDE1 1G1 TG1"` (le niveau est le code de niveau qui débute le nom, le plus long l'emportant : 2PRO1 → 2PRO) |
 | Rentrée, une fois les classes créées | admin → *Parents* → **Relance de rentrée** : choisir un niveau (ou tous), vérifier la liste des parents ayant un enfant sans classe, puis envoyer leur lien (ou en SSH `make relance`, `make relance N=6`). Utile niveau par niveau quand les listes de classes sortent à des dates différentes ; relançable quelques jours plus tard pour les retardataires. |
@@ -136,6 +136,7 @@ cp .env.example .env && chmod 600 .env   # puis remplir .env
 | `DB_PATH` | `/home/<compte>/portevoix/db.sqlite3` |
 | `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `DEFAULT_FROM_EMAIL` | voir [Emails](#emails) |
 | `REPLY_TO` | facultatif : adresse qui reçoit les réponses des parents, si différente de l'expéditeur (ex. `ape.exemple@gmail.com`) |
+| `ANNEE_SCOLAIRE` | `2027` affiche « pour l'année scolaire 2027-2028 » (accueil, formulaire, email de confirmation) ; rien n'est affiché si vide |
 | `KIT_URL` | lien vers le PDF du kit du parent délégué |
 | `CONTACT_RGPD` | email de contact affiché sur le formulaire |
 

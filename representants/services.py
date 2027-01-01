@@ -27,7 +27,8 @@ def parent_id_depuis_jeton(jeton):
 
 
 def envoyer(parent, sujet, gabarit, **contexte):
-    contexte.update(parent=parent, lien=lien_espace(parent), kit_url=settings.KIT_URL)
+    contexte.update(parent=parent, lien=lien_espace(parent), kit_url=settings.KIT_URL,
+                    annee=settings.ANNEE_SCOLAIRE)
     corps = render_to_string(f"representants/emails/{gabarit}.txt", contexte)
     EmailMessage(
         f"[Porte-Voix] {sujet}", corps, to=[parent.email],

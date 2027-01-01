@@ -28,6 +28,9 @@ KIT_URL = os.environ.get("KIT_URL", "")
 # Contact RGPD affiché sur le formulaire
 CONTACT_RGPD = os.environ.get("CONTACT_RGPD", "contact@ape.example")
 MAX_REPRESENTANTS = 4
+# Année scolaire affichée : 2027 donne "2027-2028" (facultative ; rien n'est affiché si vide)
+_annee = os.environ.get("ANNEE_SCOLAIRE", "")
+ANNEE_SCOLAIRE = f"{int(_annee)}-{int(_annee) + 1}" if _annee else ""
 
 INSTALLED_APPS = [
     "django.contrib.admin",

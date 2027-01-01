@@ -12,7 +12,8 @@ from .models import Candidature, Classe, Parent
 
 
 def accueil(request):
-    return render(request, "representants/accueil.html", {"places": settings.MAX_REPRESENTANTS})
+    return render(request, "representants/accueil.html", {
+        "places": settings.MAX_REPRESENTANTS, "annee": settings.ANNEE_SCOLAIRE})
 
 
 def candidature(request):
@@ -32,7 +33,7 @@ def candidature(request):
         services.envoyer(parent, "Confirmez votre candidature", "confirmation")
         return render(request, "representants/merci.html", {"email": parent.email})
     return render(request, "representants/candidature.html",
-                  {"form": form, "contact": settings.CONTACT_RGPD})
+                  {"form": form, "contact": settings.CONTACT_RGPD, "annee": settings.ANNEE_SCOLAIRE})
 
 
 def lien_perdu(request):

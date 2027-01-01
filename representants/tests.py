@@ -118,6 +118,16 @@ class ParcoursTest(TestCase):
                 services.envoyer(parent, "Test", "lien")
             self.assertEqual(mail.outbox[-1].message()["Reply-To"], attendu)
 
+    def test_annee_scolaire(self):
+        parent = Parent.objects.create(email="a@x.fr", prenom="A", nom="B", consentement_le=timezone.now())
+        for annee, verifier in (("2027-2028", self.assertIn), ("", self.assertNotIn)):
+            with override_settings(ANNEE_SCOLAIRE=annee):
+                services.envoyer(parent, "Test", "confirmation")
+                textes = [mail.outbox[-1].body] + [
+                    self.client.get(reverse(p)).content.decode() for p in ("accueil", "candidature")]
+            for texte in textes:
+                verifier(f"pour l'année scolaire {annee}", texte)
+
     def test_accueil_mene_au_formulaire(self):
         r = self.client.get(reverse("accueil"))
         self.assertContains(r, reverse("candidature"))
